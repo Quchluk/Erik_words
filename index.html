@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinese Word Tiles</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            background-color: #1a1a1a; /* Темный фон для контраста */
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        .container {
+            display: grid;
+            /* Плитки будут автоматически подстраиваться под ширину экрана */
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 2px; /* Минимальный зазор для эффекта сетки */
+            width: 100vw;
+        }
+        .tile {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            user-select: none;
+            transition: opacity 0.3s, transform 0.2s;
+        }
+        .tile:hover {
+            filter: brightness(1.2);
+            transform: scale(0.98);
+        }
+        /* Анимация при исчезновении */
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Цветовые группы */
+        .grammar { background-color: #3949ab; } /* Синий */
+        .time { background-color: #00897b; }    /* Бирюзовый */
+        .people { background-color: #d81b60; }  /* Розовый */
+        .nature { background-color: #43a047; }  /* Зеленый */
+        .action { background-color: #fb8c00; }  /* Оранжевый */
+        .modals { background-color: #e53935; }  /* Красный */
+        .place { background-color: #8e24aa; }   /* Фиолетовый */
+        .objects { background-color: #546e7a; } /* Серо-голубой */
+    </style>
+</head>
+<body>
+
+    <div class="container" id="grid">
+        <div class="tile grammar" onclick="this.remove()">谁</div>
+        <div class="tile grammar" onclick="this.remove()">在哪儿</div>
+        <div class="tile grammar" onclick="this.remove()">做什么</div>
+        <div class="tile grammar" onclick="this.remove()">什么</div>
+        <div class="tile grammar" onclick="this.remove()">个</div>
+        <div class="tile grammar" onclick="this.remove()">口</div>
+        <div class="tile grammar" onclick="this.remove()">一些</div>
+        <div class="tile grammar" onclick="this.remove()">吗</div>
+        <div class="tile grammar" onclick="this.remove()">几</div>
+        <div class="tile grammar" onclick="this.remove()">为什么</div>
+        <div class="tile grammar" onclick="this.remove()">都</div>
+        <div class="tile grammar" onclick="this.remove()">也</div>
+        <div class="tile grammar" onclick="this.remove()">和</div>
+        <div class="tile grammar" onclick="this.remove()">但是</div>
+        <div class="tile grammar" onclick="this.remove()">最</div>
+
+        <div class="tile time" onclick="this.remove()">几月几日</div>
+        <div class="tile time" onclick="this.remove()">日</div>
+        <div class="tile time" onclick="this.remove()">下午</div>
+        <div class="tile time" onclick="this.remove()">上午</div>
+        <div class="tile time" onclick="this.remove()">中午</div>
+        <div class="tile time" onclick="this.remove()">什么时候</div>
+        <div class="tile time" onclick="this.remove()">明天</div>
+        <div class="tile time" onclick="this.remove()">三月</div>
+        <div class="tile time" onclick="this.remove()">六月</div>
+        <div class="tile time" onclick="this.remove()">九月三日</div>
+        <div class="tile time" onclick="this.remove()">十月二十八日</div>
+
+        <div class="tile people" onclick="this.remove()">朋友们</div>
+        <div class="tile people" onclick="this.remove()">大家</div>
+        <div class="tile people" onclick="this.remove()">丈夫</div>
+        <div class="tile people" onclick="this.remove()">妻子</div>
+        <div class="tile people" onclick="this.remove()">经理</div>
+        <div class="tile people" onclick="this.remove()">老师</div>
+        <div class="tile people" onclick="this.remove()">设计师</div>
+        <div class="tile people" onclick="this.remove()">生意人</div>
+        <div class="tile people" onclick="this.remove()">姐姐</div>
+        <div class="tile people" onclick="this.remove()">人</div>
+        <div class="tile people" onclick="this.remove()">同学</div>
+
+        <div class="tile nature" onclick="this.remove()">天气</div>
+        <div class="tile nature" onclick="this.remove()">冷</div>
+        <div class="tile nature" onclick="this.remove()">狗</div>
+        <div class="tile nature" onclick="this.remove()">猫</div>
+        <div class="tile nature" onclick="this.remove()">公园</div>
+
+        <div class="tile action" onclick="this.remove()">散步</div>
+        <div class="tile action" onclick="this.remove()">帮助</div>
+        <div class="tile action" onclick="this.remove()">打排球</div>
+        <div class="tile action" onclick="this.remove()">去</div>
+        <div class="tile action" onclick="this.remove()">听音乐</div>
+        <div class="tile action" onclick="this.remove()">觉得</div>
+        <div class="tile action" onclick="this.remove()">是</div>
+        <div class="tile action" onclick="this.remove()">有</div>
+        <div class="tile action" onclick="this.remove()">没有</div>
+        <div class="tile action" onclick="this.remove()">看</div>
+        <div class="tile action" onclick="this.remove()">看见</div>
+        <div class="tile action" onclick="this.remove()">见</div>
+        <div class="tile action" onclick="this.remove()">睡觉</div>
+        <div class="tile action" onclick="this.remove()">休息</div>
+        <div class="tile action" onclick="this.remove()">喜欢</div>
+        <div class="tile action" onclick="this.remove()">学习</div>
+        <div class="tile action" onclick="this.remove()">读书</div>
+        <div class="tile action" onclick="this.remove()">工作</div>
+        <div class="tile action" onclick="this.remove()">住在</div>
+        <div class="tile action" onclick="this.remove()">做生意</div>
+        <div class="tile action" onclick="this.remove()">来</div>
+        <div class="tile action" onclick="this.remove()">回</div>
+        <div class="tile action" onclick="this.remove()">喝</div>
+        <div class="tile action" onclick="this.remove()">说汉语</div>
+        <div class="tile action" onclick="this.remove()">叫</div>
+        <div class="tile action" onclick="this.remove()">开门</div>
+        <div class="tile action" onclick="this.remove()">开车</div>
+        <div class="tile action" onclick="this.remove()">不做什么</div>
+        <div class="tile action" onclick="this.remove()">旅游</div>
+        <div class="tile action" onclick="this.remove()">踢足球</div>
+
+        <div class="tile modals" onclick="this.remove()">会</div>
+        <div class="tile modals" onclick="this.remove()">能</div>
+        <div class="tile modals" onclick="this.remove()">想</div>
+        <div class="tile modals" onclick="this.remove()">要</div>
+        <div class="tile modals" onclick="this.remove()">可能</div>
+        <div class="tile modals" onclick="this.remove()">可以</div>
+        <div class="tile modals" onclick="this.remove()">爱国</div>
+
+        <div class="tile place" onclick="this.remove()">家</div>
+        <div class="tile place" onclick="this.remove()">学校</div>
+        <div class="tile place" onclick="this.remove()">小学</div>
+        <div class="tile place" onclick="this.remove()">国家</div>
+        <div class="tile place" onclick="this.remove()">国</div>
+        <div class="tile place" onclick="this.remove()">莫斯科</div>
+        <div class="tile place" onclick="this.remove()">圣彼得堡</div>
+        <div class="tile place" onclick="this.remove()">德国</div>
+        <div class="tile place" onclick="this.remove()">汉堡</div>
+        <div class="tile place" onclick="this.remove()">美国</div>
+        <div class="tile place" onclick="this.remove()">法国</div>
+        <div class="tile place" onclick="this.remove()">比利时</div>
+
+        <div class="tile objects" onclick="this.remove()">电影</div>
+        <div class="tile objects" onclick="this.remove()">汉语</div>
+        <div class="tile objects" onclick="this.remove()">汉字</div>
+        <div class="tile objects" onclick="this.remove()">水</div>
+        <div class="tile objects" onclick="this.remove()">啤酒</div>
+        <div class="tile objects" onclick="this.remove()">车</div>
+        <div class="tile objects" onclick="this.remove()">生意</div>
+        <div class="tile objects" onclick="this.remove()">笔</div>
+        <div class="tile objects" onclick="this.remove()">运动</div>
+        <div class="tile objects" onclick="this.remove()">眼睛</div>
+        <div class="tile objects" onclick="this.remove()">足球</div>
+        <div class="tile objects" onclick="this.remove()">椅子</div>
+    </div>
+
+</body>
+</html>
