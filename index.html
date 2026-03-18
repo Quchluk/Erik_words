@@ -3,173 +3,222 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chinese Word Tiles</title>
+    <title>Chinese Flashcards</title>
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
         body, html {
             margin: 0;
             padding: 0;
             width: 100%;
-            background-color: #1a1a1a; /* Темный фон для контраста */
+            background-color: #121212;
             font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
         }
         .container {
             display: grid;
-            /* Плитки будут автоматически подстраиваться под ширину экрана */
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 2px; /* Минимальный зазор для эффекта сетки */
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
             width: 100vw;
+            min-height: 100vh;
         }
         .tile {
-            height: 80px;
+            height: 120px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: #fff;
             cursor: pointer;
             user-select: none;
-            transition: opacity 0.3s, transform 0.2s;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 10px;
         }
-        .tile:hover {
-            filter: brightness(1.2);
-            transform: scale(0.98);
+        .hanzi {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            display: block;
         }
-        /* Анимация при исчезновении */
-        .fade-out {
-            opacity: 0;
-            pointer-events: none;
+        .info {
+            font-size: 0.9rem;
+            color: #fff;
+            opacity: 0; /* Скрыто по умолчанию */
+            margin-top: 8px;
+            transition: opacity 0.3s ease;
+            line-height: 1.2;
+        }
+        /* Стиль при нажатии (активное состояние) */
+        .tile.active .info {
+            opacity: 1;
+        }
+        .tile.active .hanzi {
+            font-size: 1.4rem; /* Немного уменьшаем иероглиф, чтобы влез перевод */
         }
 
         /* Цветовые группы */
-        .grammar { background-color: #3949ab; } /* Синий */
-        .time { background-color: #00897b; }    /* Бирюзовый */
-        .people { background-color: #d81b60; }  /* Розовый */
-        .nature { background-color: #43a047; }  /* Зеленый */
-        .action { background-color: #fb8c00; }  /* Оранжевый */
-        .modals { background-color: #e53935; }  /* Красный */
-        .place { background-color: #8e24aa; }   /* Фиолетовый */
-        .objects { background-color: #546e7a; } /* Серо-голубой */
+        .grammar { background-color: #2c3e50; }
+        .time { background-color: #16a085; }
+        .people { background-color: #c0392b; }
+        .nature { background-color: #27ae60; }
+        .action { background-color: #d35400; }
+        .modals { background-color: #8e44ad; }
+        .place { background-color: #2980b9; }
+        .objects { background-color: #7f8c8d; }
+
+        /* Эффект при наведении */
+        .tile:hover {
+            filter: brightness(1.2);
+            z-index: 10;
+        }
     </style>
 </head>
 <body>
 
-    <div class="container" id="grid">
-        <div class="tile grammar" onclick="this.remove()">谁</div>
-        <div class="tile grammar" onclick="this.remove()">在哪儿</div>
-        <div class="tile grammar" onclick="this.remove()">做什么</div>
-        <div class="tile grammar" onclick="this.remove()">什么</div>
-        <div class="tile grammar" onclick="this.remove()">个</div>
-        <div class="tile grammar" onclick="this.remove()">口</div>
-        <div class="tile grammar" onclick="this.remove()">一些</div>
-        <div class="tile grammar" onclick="this.remove()">吗</div>
-        <div class="tile grammar" onclick="this.remove()">几</div>
-        <div class="tile grammar" onclick="this.remove()">为什么</div>
-        <div class="tile grammar" onclick="this.remove()">都</div>
-        <div class="tile grammar" onclick="this.remove()">也</div>
-        <div class="tile grammar" onclick="this.remove()">和</div>
-        <div class="tile grammar" onclick="this.remove()">但是</div>
-        <div class="tile grammar" onclick="this.remove()">最</div>
-
-        <div class="tile time" onclick="this.remove()">几月几日</div>
-        <div class="tile time" onclick="this.remove()">日</div>
-        <div class="tile time" onclick="this.remove()">下午</div>
-        <div class="tile time" onclick="this.remove()">上午</div>
-        <div class="tile time" onclick="this.remove()">中午</div>
-        <div class="tile time" onclick="this.remove()">什么时候</div>
-        <div class="tile time" onclick="this.remove()">明天</div>
-        <div class="tile time" onclick="this.remove()">三月</div>
-        <div class="tile time" onclick="this.remove()">六月</div>
-        <div class="tile time" onclick="this.remove()">九月三日</div>
-        <div class="tile time" onclick="this.remove()">十月二十八日</div>
-
-        <div class="tile people" onclick="this.remove()">朋友们</div>
-        <div class="tile people" onclick="this.remove()">大家</div>
-        <div class="tile people" onclick="this.remove()">丈夫</div>
-        <div class="tile people" onclick="this.remove()">妻子</div>
-        <div class="tile people" onclick="this.remove()">经理</div>
-        <div class="tile people" onclick="this.remove()">老师</div>
-        <div class="tile people" onclick="this.remove()">设计师</div>
-        <div class="tile people" onclick="this.remove()">生意人</div>
-        <div class="tile people" onclick="this.remove()">姐姐</div>
-        <div class="tile people" onclick="this.remove()">人</div>
-        <div class="tile people" onclick="this.remove()">同学</div>
-
-        <div class="tile nature" onclick="this.remove()">天气</div>
-        <div class="tile nature" onclick="this.remove()">冷</div>
-        <div class="tile nature" onclick="this.remove()">狗</div>
-        <div class="tile nature" onclick="this.remove()">猫</div>
-        <div class="tile nature" onclick="this.remove()">公园</div>
-
-        <div class="tile action" onclick="this.remove()">散步</div>
-        <div class="tile action" onclick="this.remove()">帮助</div>
-        <div class="tile action" onclick="this.remove()">打排球</div>
-        <div class="tile action" onclick="this.remove()">去</div>
-        <div class="tile action" onclick="this.remove()">听音乐</div>
-        <div class="tile action" onclick="this.remove()">觉得</div>
-        <div class="tile action" onclick="this.remove()">是</div>
-        <div class="tile action" onclick="this.remove()">有</div>
-        <div class="tile action" onclick="this.remove()">没有</div>
-        <div class="tile action" onclick="this.remove()">看</div>
-        <div class="tile action" onclick="this.remove()">看见</div>
-        <div class="tile action" onclick="this.remove()">见</div>
-        <div class="tile action" onclick="this.remove()">睡觉</div>
-        <div class="tile action" onclick="this.remove()">休息</div>
-        <div class="tile action" onclick="this.remove()">喜欢</div>
-        <div class="tile action" onclick="this.remove()">学习</div>
-        <div class="tile action" onclick="this.remove()">读书</div>
-        <div class="tile action" onclick="this.remove()">工作</div>
-        <div class="tile action" onclick="this.remove()">住在</div>
-        <div class="tile action" onclick="this.remove()">做生意</div>
-        <div class="tile action" onclick="this.remove()">来</div>
-        <div class="tile action" onclick="this.remove()">回</div>
-        <div class="tile action" onclick="this.remove()">喝</div>
-        <div class="tile action" onclick="this.remove()">说汉语</div>
-        <div class="tile action" onclick="this.remove()">叫</div>
-        <div class="tile action" onclick="this.remove()">开门</div>
-        <div class="tile action" onclick="this.remove()">开车</div>
-        <div class="tile action" onclick="this.remove()">不做什么</div>
-        <div class="tile action" onclick="this.remove()">旅游</div>
-        <div class="tile action" onclick="this.remove()">踢足球</div>
-
-        <div class="tile modals" onclick="this.remove()">会</div>
-        <div class="tile modals" onclick="this.remove()">能</div>
-        <div class="tile modals" onclick="this.remove()">想</div>
-        <div class="tile modals" onclick="this.remove()">要</div>
-        <div class="tile modals" onclick="this.remove()">可能</div>
-        <div class="tile modals" onclick="this.remove()">可以</div>
-        <div class="tile modals" onclick="this.remove()">爱国</div>
-
-        <div class="tile place" onclick="this.remove()">家</div>
-        <div class="tile place" onclick="this.remove()">学校</div>
-        <div class="tile place" onclick="this.remove()">小学</div>
-        <div class="tile place" onclick="this.remove()">国家</div>
-        <div class="tile place" onclick="this.remove()">国</div>
-        <div class="tile place" onclick="this.remove()">莫斯科</div>
-        <div class="tile place" onclick="this.remove()">圣彼得堡</div>
-        <div class="tile place" onclick="this.remove()">德国</div>
-        <div class="tile place" onclick="this.remove()">汉堡</div>
-        <div class="tile place" onclick="this.remove()">美国</div>
-        <div class="tile place" onclick="this.remove()">法国</div>
-        <div class="tile place" onclick="this.remove()">比利时</div>
-
-        <div class="tile objects" onclick="this.remove()">电影</div>
-        <div class="tile objects" onclick="this.remove()">汉语</div>
-        <div class="tile objects" onclick="this.remove()">汉字</div>
-        <div class="tile objects" onclick="this.remove()">水</div>
-        <div class="tile objects" onclick="this.remove()">啤酒</div>
-        <div class="tile objects" onclick="this.remove()">车</div>
-        <div class="tile objects" onclick="this.remove()">生意</div>
-        <div class="tile objects" onclick="this.remove()">笔</div>
-        <div class="tile objects" onclick="this.remove()">运动</div>
-        <div class="tile objects" onclick="this.remove()">眼睛</div>
-        <div class="tile objects" onclick="this.remove()">足球</div>
-        <div class="tile objects" onclick="this.remove()">椅子</div>
+<div class="container" id="grid">
     </div>
+
+<script>
+const words = [
+    // Грамматика/Вопросы
+    {h: "谁", p: "shéi", r: "кто", c: "grammar"},
+    {h: "在哪儿", p: "zài nǎr", r: "где", c: "grammar"},
+    {h: "做什么", p: "zuò shénme", r: "что делать", c: "grammar"},
+    {h: "什么", p: "shénme", r: "что", c: "grammar"},
+    {h: "个", p: "gè", r: "счётное слово", c: "grammar"},
+    {h: "口", p: "kǒu", r: "счётное слово (семья)", c: "grammar"},
+    {h: "一些", p: "yīxiē", r: "несколько", c: "grammar"},
+    {h: "吗", p: "ma", r: "вопрос. частица", c: "grammar"},
+    {h: "几", p: "jǐ", r: "сколько", c: "grammar"},
+    {h: "为什么", p: "wèishénme", r: "почему", c: "grammar"},
+    {h: "都", p: "dōu", r: "все/всё", c: "grammar"},
+    {h: "也", p: "yě", r: "тоже", c: "grammar"},
+    {h: "和", p: "hé", r: "и/с", c: "grammar"},
+    {h: "但是", p: "dànshì", r: "но", c: "grammar"},
+    {h: "最", p: "zuì", r: "самый", c: "grammar"},
+
+    // Время
+    {h: "几月几日", p: "jǐ yuè jǐ rì", r: "какое число", c: "time"},
+    {h: "日", p: "rì", r: "день", c: "time"},
+    {h: "下午", p: "xiàwǔ", r: "день (после полудня)", c: "time"},
+    {h: "上午", p: "shàngwǔ", r: "утро", c: "time"},
+    {h: "中午", p: "zhōngwǔ", r: "полдень", c: "time"},
+    {h: "什么时候", p: "shénme shíhou", r: "когда", c: "time"},
+    {h: "明天", p: "míngtiān", r: "завтра", c: "time"},
+    {h: "三月", p: "sānyuè", r: "март", c: "time"},
+    {h: "六月", p: "liùyuè", r: "июнь", c: "time"},
+    {h: "九月三日", p: "jiǔyuè sānrì", r: "3 сентября", c: "time"},
+    {h: "十月二十八日", p: "shíyuè èrshíbārì", r: "28 октября", c: "time"},
+
+    // Люди
+    {h: "朋友们", p: "péngyoumen", r: "друзья", c: "people"},
+    {h: "大家", p: "dàjiā", r: "все", c: "people"},
+    {h: "丈夫", p: "zhàngfu", r: "муж", c: "people"},
+    {h: "妻子", p: "qīzi", r: "жена", c: "people"},
+    {h: "经理", p: "jīnglǐ", r: "менеджер", c: "people"},
+    {h: "老师", p: "lǎoshī", r: "учитель", c: "people"},
+    {h: "设计师", p: "shèjìshī", r: "дизайнер", c: "people"},
+    {h: "生意人", p: "shēngyìrén", r: "бизнесмен", c: "people"},
+    {h: "姐姐", p: "jiějie", r: "ст. сестра", c: "people"},
+    {h: "人", p: "rén", r: "человек", c: "people"},
+    {h: "同学", p: "tóngxué", r: "одноклассник", c: "people"},
+
+    // Природа/Погода/Животные
+    {h: "天气", p: "tiānqì", r: "погода", c: "nature"},
+    {h: "冷", p: "lěng", r: "холодно", c: "nature"},
+    {h: "狗", p: "gǒu", r: "собака", c: "nature"},
+    {h: "猫", p: "māo", r: "кошка", c: "nature"},
+    {h: "公园", p: "gōngyuán", r: "парк", c: "nature"},
+
+    // Действия/Глаголы
+    {h: "散步", p: "sànbù", r: "гулять", c: "action"},
+    {h: "帮助", p: "bāngzhù", r: "помогать", c: "action"},
+    {h: "打排球", p: "dǎ páiqiú", r: "играть в волейбол", c: "action"},
+    {h: "去", p: "qù", r: "идти/ехать", c: "action"},
+    {h: "听音乐", p: "tīng yīnyuè", r: "слушать музыку", c: "action"},
+    {h: "觉得", p: "juéde", r: "думать/считать", c: "action"},
+    {h: "是", p: "shì", r: "быть", c: "action"},
+    {h: "有", p: "yǒu", r: "иметь", c: "action"},
+    {h: "没有", p: "méiyǒu", r: "не иметь", c: "action"},
+    {h: "看", p: "kàn", r: "смотреть", c: "action"},
+    {h: "看见", p: "kànjiàn", r: "увидеть", c: "action"},
+    {h: "见", p: "jiàn", r: "видеть", c: "action"},
+    {h: "睡觉", p: "shuìjiào", r: "спать", c: "action"},
+    {h: "休息", p: "xiūxi", r: "отдыхать", c: "action"},
+    {h: "喜欢", p: "xǐhuan", r: "нравиться", c: "action"},
+    {h: "学习", p: "xuéxí", r: "учиться", c: "action"},
+    {h: "读书", p: "dúshū", r: "читать/учиться", c: "action"},
+    {h: "工作", p: "gōngzuò", r: "работать", c: "action"},
+    {h: "住在", p: "zhù zài", r: "жить в", c: "action"},
+    {h: "做生意", p: "zuò shēngyi", r: "заниматься бизнесом", c: "action"},
+    {h: "来", p: "lái", r: "приходить", c: "action"},
+    {h: "回", p: "huí", r: "вернуться", c: "action"},
+    {h: "喝", p: "hē", r: "пить", c: "action"},
+    {h: "说汉语", p: "shuō Hànyǔ", r: "говорить по-китайски", c: "action"},
+    {h: "叫", p: "jiào", r: "звать", c: "action"},
+    {h: "开门", p: "kāimén", r: "открыть дверь", c: "action"},
+    {h: "开车", p: "kāichē", r: "водить машину", c: "action"},
+    {h: "不做什么", p: "bù zuò shénme", r: "ничего не делать", c: "action"},
+    {h: "旅游", p: "lǚyóu", r: "путешествовать", c: "action"},
+    {h: "踢足球", p: "tī zúqiú", r: "играть в футбол", c: "action"},
+
+    // Модальные
+    {h: "会", p: "huì", r: "уметь", c: "modals"},
+    {h: "能", p: "néng", r: "мочь", c: "modals"},
+    {h: "想", p: "xiǎng", r: "хотеть", c: "modals"},
+    {h: "要", p: "yào", r: "нужно/хотеть", c: "modals"},
+    {h: "可能", p: "kěnéng", r: "возможно", c: "modals"},
+    {h: "可以", p: "kěyǐ", r: "можно", c: "modals"},
+    {h: "爱国", p: "àiguó", r: "патриотичный", c: "modals"},
+
+    // Места
+    {h: "家", p: "jiā", r: "дом", c: "place"},
+    {h: "学校", p: "xuéxiào", r: "школа", c: "place"},
+    {h: "小学", p: "xiǎoxué", r: "нач. школа", c: "place"},
+    {h: "国家", p: "guójiā", r: "страна", c: "place"},
+    {h: "国", p: "guó", r: "страна", c: "place"},
+    {h: "莫斯科", p: "Mòsīkē", r: "Москва", c: "place"},
+    {h: "圣彼得堡", p: "shèng bǐdébǎo", r: "Санкт-Петербург", c: "place"},
+    {h: "德国", p: "Déguó", r: "Германия", c: "place"},
+    {h: "汉堡", p: "hànbǎo", r: "Гамбург", c: "place"},
+    {h: "美国", p: "Měiguó", r: "США", c: "place"},
+    {h: "法国", p: "Fǎguó", r: "Франция", c: "place"},
+    {h: "比利时", p: "Bǐlìshí", r: "Бельгия", c: "place"},
+
+    // Предметы
+    {h: "电影", p: "diànyǐng", r: "кино", c: "objects"},
+    {h: "汉语", p: "hànyǔ", r: "китайский", c: "objects"},
+    {h: "汉字", p: "Hànzì", r: "иероглифы", c: "objects"},
+    {h: "水", p: "shuǐ", r: "вода", c: "objects"},
+    {h: "啤酒", p: "píjiǔ", r: "пиво", c: "objects"},
+    {h: "车", p: "chē", r: "машина", c: "objects"},
+    {h: "生意", p: "shēngyi", r: "бизнес", c: "objects"},
+    {h: "笔", p: "bǐ", r: "ручка", c: "objects"},
+    {h: "运动", p: "yùndòng", r: "спорт", c: "objects"},
+    {h: "眼睛", p: "yǎnjing", r: "глаза", c: "objects"},
+    {h: "足球", p: "zúqiú", r: "футбол", c: "objects"},
+    {h: "椅子", p: "yǐzi", r: "стул", c: "objects"}
+];
+
+const grid = document.getElementById('grid');
+
+words.forEach(word => {
+    const tile = document.createElement('div');
+    tile.className = `tile ${word.c}`;
+    tile.innerHTML = `
+        <span class="hanzi">${word.h}</span>
+        <div class="info">
+            <strong>${word.p}</strong><br>
+            ${word.r}
+        </div>
+    `;
+    
+    tile.addEventListener('click', function() {
+        this.classList.toggle('active');
+    });
+    
+    grid.appendChild(tile);
+});
+</script>
 
 </body>
 </html>
